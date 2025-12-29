@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create & Schedule a Post</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <p>{{ form.title.label }}<br>{{ form.title(size=40) }}</p>
+
+    <p>{{ form.platform.label }}<br>{{ form.platform() }}</p>
+
+    <p>{{ form.content.label }}<br>{{ form.content(rows=5, cols=50) }}</p>
+
+    <p>{{ form.media.label }}<br>{{ form.media() }}</p>
+
+    <p>{{ form.scheduled_at.label }}<br>{{ form.scheduled_at() }}</p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+
+{% endblock %}

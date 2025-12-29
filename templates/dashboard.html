@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Scheduled Posts</h2>
+
+<a href="{{ url_for('create_post') }}">+ Create New Post</a>
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Title</th>
+        <th>Platform</th>
+        <th>Schedule Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for p in current_user.posts %}
+    <tr>
+        <td>{{ p.title }}</td>
+        <td>{{ p.platform }}</td>
+        <td>{{ p.scheduled_at }}</td>
+        <td><span class="status-badge status-{{ p.status.lower() }}">{{ p.status.upper() }}</span></td>
+        <td>
+            {% if p.status == 'pending' %}
+                <form method="POST" action="{{ url_for('publish_post', post_id=p.id) }}" style="display: inline;">
+                    <button type="submit" class="post-now-btn">Post Now</button>
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% if p.media_filename and p.media_type == "image" %}
+        <tr>
+            <td colspan="5">
+                <img src="{{ url_for('static', filename='uploads/' ~ p.media_filename) }}" width="150" style="border-radius: 6px; margin-top: 10px;" onerror="this.src='{{ url_for('static', filename='uploads/coffee.jpg') }}'; this.style.opacity='0.5'">
+            </td>
+        </tr>
+    {% elif p.media_filename and p.media_type == "video" %}
+        <tr>
+            <td colspan="5">
+                <video width="150" controls style="border-radius: 6px; margin-top: 10px;">
+                    <source src="{{ url_for('static', filename='uploads/' ~ p.media_filename) }}">
+                </video>
+            </td>
+        </tr>
+    {% elif not p.media_filename %}
+        <tr>
+            <td colspan="5">
+                <div style="padding: 10px; background: #f0f0f0; border-radius: 6px; text-align: center; color: #999;">
+                    No media attached
+                </div>
+            </td>
+        </tr>
+    {% endif %}
+
+    {% endfor %}
+</table>
+
+<style>
+.status-badge {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.status-pending {
+    color: #fff;
+    background: #ff9800;
+    animation: pulse 1.5s infinite;
+}
+
+.status-uploaded {
+    color: #fff;
+    background: #4caf50;
+    animation: slideIn 0.5s ease-out;
+}
+
+.status-failed {
+    color: #fff;
+    background: #f44336;
+}
+
+.status-skipped {
+    color: #fff;
+    background: #9e9e9e;
+}
+
+.post-now-btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.post-now-btn:hover:not(:disabled) {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76,175,80,0.3);
+}
+
+.post-now-btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+</style>
+
+{% endblock %}

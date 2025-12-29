@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1f2937;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated background with social media transition effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.08;
+    z-index: -1;
+    transition: background-image 0.8s ease-in-out;
+}
+
+/* Social media platform backgrounds */
+body.instagram::before {
+    background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 45%, #F77737 60%, #FCAF45 90%);
+}
+
+body.facebook::before {
+    background: linear-gradient(135deg, #1877F2 0%, #E7F3FF 100%);
+}
+
+body.twitter::before {
+    background: linear-gradient(135deg, #1DA1F2 0%, #AAB8C2 100%);
+}
+
+body.linkedin::before {
+    background: linear-gradient(135deg, #0077B5 0%, #00A0DF 100%);
+}
+
+body.tiktok::before {
+    background: linear-gradient(135deg, #000000 0%, #25F4EE 50%, #FF0050 100%);
+}
+
+body.youtube::before {
+    background: linear-gradient(135deg, #FF0000 0%, #FFB800 100%);
+}
+
+h1, h2 {
+    color: #2a5d9f;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #2a5d9f;
+    margin: 16px 0;
+}
+
+.container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(42,93,159,0.08);
+    padding: 32px;
+    margin: 40px auto;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+}
+
+a {
+    color: #2a5d9f;
+    text-decoration: none;
+    margin-right: 16px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+a:hover {
+    color: #17406b;
+    text-decoration: underline;
+}
+
+form {
+    margin-top: 24px;
+    background: #f4f6fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(42,93,159,0.04);
+}
+
+input, select, textarea {
+    border: 1px solid #bfcbe3;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+    background: #fff;
+    transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #2a5d9f;
+    outline: none;
+}
+
+button, input[type="submit"] {
+    background: linear-gradient(90deg, #2a5d9f 0%, #17406b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 28px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(42,93,159,0.08);
+    transition: all 0.3s ease;
+}
+button:hover, input[type="submit"]:hover {
+    background: linear-gradient(90deg, #17406b 0%, #2a5d9f 100%);
+    box-shadow: 0 6px 16px rgba(42,93,159,0.2);
+    transform: translateY(-2px);
+}
+button:active, input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(42,93,159,0.04);
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+}
+th {
+    background: #2a5d9f;
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid #bfcbe3;
+}
+td {
+    border-bottom: 1px solid #e3eaf7;
+}
+tr:last-child td {
+    border-bottom: none;
+}
+
+img, video {
+    margin-top: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(42,93,159,0.08);
+}
+
+@media (max-width: 800px) {
+    .container {
+        padding: 16px;
+        max-width: 98vw;
+    }
+    table, th, td {
+        font-size: 0.95rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+tr {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Interactive table rows */
+tbody tr {
+    transition: all 0.3s ease;
+}
+tbody tr:hover {
+    background-color: #f9fafd;
+    box-shadow: inset 0 0 8px rgba(42,93,159,0.08);
+    transform: scale(1.01);
+}
+
+/* Links with more interactivity */
+a {
+    position: relative;
+    display: inline-block;
+}
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #2a5d9f;
+    transition: width 0.3s ease;
+}
+a:hover::after {
+    width: 100%;
+}
+
+/* Form focus animation */
+form {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2a5d9f;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(42,93,159,0.1);
+}
